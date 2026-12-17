@@ -9,10 +9,14 @@ public class Main {
     }
 
     static void process1() {
-        process2();
+        try {
+            process2();
+        } catch (NullPointerException e) {
+            throw new IllegalArgumentException();
+        }
     }
 
     static void process2() {
-        Integer.parseInt(null); // 会抛出NumberFormatException
+        throw new NullPointerException();
     }
 }
