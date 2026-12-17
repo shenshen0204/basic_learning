@@ -7,7 +7,7 @@ import java.lang.annotation.ElementType;
  * 自定义注解：标记需要非空检查的字段或参数
  */
 @Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.FIELD, ElementType.PARAMETER})
+@Target({ ElementType.FIELD, ElementType.PARAMETER })
 @interface NotNull {
     String message() default "字段不能为空";
 }
@@ -87,8 +87,7 @@ public class GenericDemo {
 
     public static void main(String[] args) {
         try {
-            DataProcessor<String, Integer> processor =
-                    new StringToIntProcessor();
+            DataProcessor<String, Integer> processor = new StringToIntProcessor();
 
             Integer result = processor.process("123");
             System.out.println("处理结果: " + result);
